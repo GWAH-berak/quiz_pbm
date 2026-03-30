@@ -1,0 +1,61 @@
+import 'dart:io';
+
+void main () {
+  print("========================");
+  print("  kalkulator sederhana  ");
+  print("========================");
+
+  bool ulang = true;
+
+  while(ulang){
+    print("\nMasukkan angka 1");
+    double angka1 = double.parse(stdin.readLineSync()!);
+
+    print("Masukkan angak 2");
+    double angka2 = double.parse(stdin.readLineSync()!);
+
+    print("\nPilih Operasi");
+    print("1. penjumlahan (+)");
+    print("2. pengurangan (-)");
+    print("3. perkalian (*)");
+    print("4. pembagian (/)");
+    print("Masukkan pilihan (1-4)");
+    String pilihan = stdin.readLineSync()!;
+
+    double hasil = 0;
+    String operasi = "";
+
+    if (pilihan == "1") {
+      hasil = angka1 + angka2;
+      operasi = "+";
+    }
+    else if (pilihan == "2") {
+      hasil = angka1 - angka2;
+      operasi = "-";
+    }
+    else if (pilihan == "3") {
+      hasil = angka1 * angka2;
+      operasi = "*";
+    }else if (pilihan == "4") {
+      if (angka2 == 0) {
+        print("\n ERROR Tidak bisa membagi dengan nol");
+      }
+      hasil = angka1 / angka2;
+      operasi = "/";
+    }
+    else {
+      print("\nPilihan tidak valid! Masukka angka 1-4");
+      continue;
+    }
+
+    print("Hasil =  $angka1 $operasi $angka2 = $hasil");
+
+    print("\nHitung lagi y/n ?");
+    String lanjut = stdin.readLineSync()!;
+
+    if(lanjut.toLowerCase() != "y") {
+      ulang = false;
+      print("Terimkasih! program selesai");
+    }
+  }
+}
